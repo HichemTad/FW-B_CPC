@@ -6,14 +6,14 @@
     {
       "id": "2e-degre",
       "label": "2e degré",
-      "section": "3e et 4e secondaire",
+      "section": "",
       "pageTitle": "Discours, éthique et technique",
       "yearIds": ["3e", "4e"]
     },
     {
       "id": "3e-degre",
       "label": "3e degré",
-      "section": "5e et 6e secondaire",
+      "section": "",
       "pageTitle": "Vérité, liberté et justice",
       "yearIds": ["5e", "6e"]
     }

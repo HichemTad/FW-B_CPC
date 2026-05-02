@@ -1,19 +1,21 @@
 import type { ReactNode } from 'react'
 import {
   Sidebar,
+  MobileMenuButton,
   ArrowRightIcon,
   SearchIcon,
-  PlusIcon,
 } from '@/components/layout'
 import programmeData from '@/data/programme.json'
 
 // ─── Derive data from programme ───────────────────────────────────────────────
 
-const yearData = programmeData.years.find((y) => y.id === programmeData.activeYear)!
+const yearData    = programmeData.years.find((y) => y.id === programmeData.activeYear)!
 const currentUnit = yearData.units.find((u) => 'current' in u && u.current)!
 const currentUnitIndex = yearData.units.indexOf(currentUnit)
-const doneCount = currentUnitIndex
-const totalUnits = yearData.units.length
+const doneCount   = currentUnitIndex
+const totalUnits  = yearData.units.length
+const degreData   = programmeData.degres.find((d) => d.yearIds.includes(yearData.id))!
+const yearSubLabel = yearData.section.split('·').slice(1).join('·').trim()
 
 // ─── Resource card ───────────────────────────────────────────────────────────
 
@@ -69,18 +71,28 @@ function SectionHeader({ title, link }: { title: string; link?: { label: string;
 export default function DashboardPage() {
   return (
     <div
-      className="grid h-screen overflow-hidden bg-muted gap-4 p-4"
-      style={{ gridTemplateColumns: '264px 1fr', gridTemplateRows: '1fr' }}
+      className="grid h-screen overflow-hidden min-[820px]:bg-muted min-[820px]:gap-4 min-[820px]:p-4 grid-cols-1 min-[820px]:grid-cols-[264px_1fr]"
     >
       <Sidebar activeId="accueil" />
 
-      <div className="bg-card rounded-2xl overflow-y-auto overflow-x-hidden">
+      <div className="bg-card min-[820px]:rounded-2xl overflow-y-auto overflow-x-hidden">
         <main
-          className="max-[1100px]:px-7 max-[1100px]:pt-8 max-[1100px]:pb-10"
-          style={{ padding: '36px 48px 48px', maxWidth: '1180px' }}
+          className="px-4 pt-5 pb-8 min-[820px]:px-7 min-[820px]:pt-8 min-[820px]:pb-10 min-[1100px]:px-12 min-[1100px]:pt-9 min-[1100px]:pb-12"
+          style={{ maxWidth: '1180px' }}
         >
           {/* ── Greeting ── */}
-          <header className="flex items-center justify-between gap-6 pb-6 mb-7">
+          <header className="pb-6 mb-7">
+            {/* Top action row */}
+            <div className="flex items-center justify-between mb-3">
+              <MobileMenuButton />
+              <button
+                className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-muted transition-colors duration-150"
+                aria-label="Rechercher"
+              >
+                <SearchIcon className="w-4 h-4 text-muted-foreground" />
+              </button>
+            </div>
+            {/* Title */}
             <div>
               <div className="text-[11.5px] text-muted-foreground uppercase tracking-[0.08em]">
                 Jeudi 1<sup>er</sup> mai
@@ -91,14 +103,6 @@ export default function DashboardPage() {
               >
                 Bonjour, Mme Lefèvre.
               </h1>
-            </div>
-            <div className="relative w-56 flex-shrink-0">
-              <SearchIcon className="absolute left-[9px] top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-              <input
-                className="w-full h-[34px] bg-muted border border-border rounded-lg text-[13px] text-foreground outline-none placeholder:text-muted-foreground transition-[border-color] duration-150 focus:border-ring"
-                style={{ padding: '0 0.75rem 0 1.875rem' }}
-                placeholder="Rechercher…"
-              />
             </div>
           </header>
 
@@ -115,14 +119,13 @@ export default function DashboardPage() {
               >
                 {/* Top row: year label + UAA ref */}
                 <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-medium uppercase text-muted-foreground" style={{ letterSpacing: '0.1em' }}>
-                      {yearData.label} · Unité {currentUnit.n}
-                    </span>
+                  <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground" style={{ letterSpacing: '0.08em' }}>
+                    <span>{degreData.label}</span>
+                    <span className="opacity-40">/</span>
+                    <span>{yearSubLabel}</span>
+                    <span className="opacity-40">/</span>
+                    <span>Unité {currentUnit.n}</span>
                   </div>
-                  <span className="text-[11.5px] text-muted-foreground">
-                    {yearData.section}
-                  </span>
                 </div>
 
                 {/* Title */}
@@ -177,32 +180,6 @@ export default function DashboardPage() {
                   </div>
                 </div>
               </a>
-            </section>
-
-            {/* ── Prochaines unités ── */}
-            <section>
-              <SectionHeader title="Prochaines unités" />
-              <div className="flex flex-col gap-2">
-                {yearData.units.slice(currentUnitIndex + 1).map((u) => (
-                  <a
-                    key={u.n}
-                    href={`/programme/${u.uaa}`}
-                    className="grid items-center gap-4 bg-muted border border-border rounded-lg transition-colors duration-150 hover:bg-accent text-inherit no-underline"
-                    style={{ gridTemplateColumns: '36px 1fr auto', padding: '14px 18px' }}
-                  >
-                    <div
-                      className="font-medium text-[22px] leading-none"
-                      style={{ color: 'var(--muted-foreground)', letterSpacing: '-0.02em' }}
-                    >
-                      {u.n}
-                    </div>
-                    <div>
-                      <div className="text-[13.5px] font-medium leading-tight">{u.title}</div>
-                    </div>
-                    <ArrowRightIcon className="w-3.5 h-3.5 text-muted-foreground" />
-                  </a>
-                ))}
-              </div>
             </section>
 
             {/* ── Ressources récentes ── */}

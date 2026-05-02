@@ -1,4 +1,4 @@
-import { Sidebar, ArrowRightIcon, DownloadIcon } from '@/components/layout'
+import { Sidebar, MobileMenuButton, SearchIcon, ArrowRightIcon, DownloadIcon } from '@/components/layout'
 import programmeData from '@/data/programme.json'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -89,17 +89,17 @@ function UnitCard({ unit, status }: { unit: Unit; status: Status }) {
           ))}
         </div>
         {!isDone && (
-          <div className="flex flex-wrap gap-1 mt-2.5">
+          <div className="hidden min-[820px]:flex flex-wrap gap-1 mt-2.5">
             {unit.concepts.slice(0, 4).map((c) => (
               <span
                 key={c}
-                className="inline-flex items-center px-1.5 py-px rounded-full text-[10.5px] text-muted-foreground bg-muted"
+                className={`inline-flex items-center px-1.5 py-px rounded-full text-[10.5px] text-muted-foreground ${isCurrent ? 'bg-card' : 'bg-muted'}`}
               >
                 {c}
               </span>
             ))}
             {unit.concepts.length > 4 && (
-              <span className="inline-flex items-center px-1.5 py-px rounded-full text-[10.5px] text-muted-foreground bg-muted">
+              <span className={`inline-flex items-center px-1.5 py-px rounded-full text-[10.5px] text-muted-foreground ${isCurrent ? 'bg-card' : 'bg-muted'}`}>
                 +{unit.concepts.length - 4}
               </span>
             )}
@@ -143,13 +143,20 @@ export default async function ProgrammePage({
 
   return (
     <div
-      className="grid h-screen overflow-hidden bg-muted gap-4 p-4"
-      style={{ gridTemplateColumns: '264px 1fr', gridTemplateRows: '1fr' }}
+      className="grid h-screen overflow-hidden min-[820px]:bg-muted min-[820px]:gap-4 min-[820px]:p-4 grid-cols-1 min-[820px]:grid-cols-[264px_1fr]"
     >
       <Sidebar activeId="programme" activeDegreId={degreData.id} />
 
-      <div className="bg-card rounded-2xl overflow-y-auto overflow-x-hidden">
-        <main style={{ padding: '36px 48px 56px', maxWidth: '860px' }}>
+      <div className="bg-card min-[820px]:rounded-2xl overflow-y-auto overflow-x-hidden">
+        <main className="px-4 pt-5 pb-8 min-[820px]:px-7 min-[820px]:pt-8 min-[820px]:pb-10 min-[1100px]:px-12 min-[1100px]:pt-9 min-[1100px]:pb-14">
+
+          {/* ── Mobile top bar ── */}
+          <div className="flex items-center justify-between mb-5 min-[820px]:hidden">
+            <MobileMenuButton />
+            <button className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-muted transition-colors duration-150" aria-label="Rechercher">
+              <SearchIcon className="w-4 h-4 text-muted-foreground" />
+            </button>
+          </div>
 
           {/* ── Degree tabs ── */}
           <div className="flex items-center gap-1 mb-8 border-b border-border pb-4">
@@ -173,36 +180,35 @@ export default async function ProgrammePage({
           </div>
 
           {/* ── Title block ── */}
-          <div className="flex items-start justify-between gap-6 pb-6 border-b border-border mb-8">
-            <div>
+          <div className="pb-6 border-b border-border mb-8">
+            {degreData.section && (
               <div
                 className="text-[11px] font-medium uppercase text-muted-foreground mb-2"
                 style={{ letterSpacing: '0.1em' }}
               >
                 {degreData.section}
               </div>
-              <h1
-                className="font-medium leading-[1.15] m-0"
-                style={{ fontSize: '26px', letterSpacing: '-0.02em' }}
-              >
-                {degreData.pageTitle}
-              </h1>
-              <div className="flex flex-wrap gap-1.5 mt-3">
-                {[
-                  `${units.length} unités`,
-                  `${doneUnits.length} traitées`,
-                  `${totalComp} compétences`,
-                ].map((t) => (
-                  <span key={t} className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] text-muted-foreground bg-muted">
-                    {t}
-                  </span>
-                ))}
-              </div>
+            )}
+            <h1
+              className="font-medium leading-[1.15] m-0"
+              style={{ fontSize: '26px', letterSpacing: '-0.02em' }}
+            >
+              {degreData.pageTitle}
+            </h1>
+            <div className="flex flex-wrap gap-1.5 mt-3">
+              {[
+                `${units.length} unités`,
+                `${doneUnits.length} traitées`,
+                `${totalComp} compétences`,
+              ].map((t) => (
+                <span key={t} className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] text-muted-foreground bg-muted">
+                  {t}
+                </span>
+              ))}
             </div>
-
             <a
               href="#"
-              className="flex items-center gap-2 text-[13px] font-medium text-muted-foreground border border-border rounded-lg hover:bg-muted hover:text-foreground transition-colors duration-150 no-underline flex-shrink-0"
+              className="inline-flex items-center gap-2 text-[13px] font-medium text-muted-foreground border border-border rounded-lg hover:bg-muted hover:text-foreground transition-colors duration-150 no-underline mt-4"
               style={{ padding: '8px 14px' }}
             >
               <DownloadIcon className="w-3.5 h-3.5" />

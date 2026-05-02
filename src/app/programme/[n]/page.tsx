@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { Sidebar, ArrowRightIcon, ChatIcon, DownloadIcon } from '@/components/layout'
+import { Sidebar, MobileMenuButton, SearchIcon, ArrowRightIcon, ChatIcon, DownloadIcon } from '@/components/layout'
 import programmeData from '@/data/programme.json'
 
 // ─── Unit extended content ─────────────────────────────────────────────────
@@ -70,13 +70,20 @@ export default async function UnitPage({ params }: { params: Promise<{ n: string
 
   return (
     <div
-      className="grid h-screen overflow-hidden bg-muted gap-4 p-4"
-      style={{ gridTemplateColumns: '264px 1fr', gridTemplateRows: '1fr' }}
+      className="grid h-screen overflow-hidden min-[820px]:bg-muted min-[820px]:gap-4 min-[820px]:p-4 grid-cols-1 min-[820px]:grid-cols-[264px_1fr]"
     >
       <Sidebar activeId="programme" activeUnitN={n} activeDegreId={activeDegreId} activeYearId={yearData.id} />
 
-      <div className="bg-card rounded-2xl overflow-y-auto overflow-x-hidden">
-        <main style={{ padding: '32px 48px 72px' }}>
+      <div className="bg-card min-[820px]:rounded-2xl overflow-y-auto overflow-x-hidden">
+        <main className="px-4 pt-5 pb-10 min-[820px]:px-12 min-[820px]:pt-8 min-[820px]:pb-18">
+
+          {/* ── Mobile top bar ── */}
+          <div className="flex items-center justify-between mb-5 min-[820px]:hidden">
+            <MobileMenuButton />
+            <button className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-muted transition-colors duration-150" aria-label="Rechercher">
+              <SearchIcon className="w-4 h-4 text-muted-foreground" />
+            </button>
+          </div>
 
           {/* ── Breadcrumb ── */}
           <div className="flex items-center gap-2 text-[12px] text-muted-foreground mb-8">
@@ -89,104 +96,18 @@ export default async function UnitPage({ params }: { params: Promise<{ n: string
             <span className="text-foreground">Unité {unit.n}</span>
           </div>
 
-          {/* ── Carnet — 3 columns ── */}
-          <div
-            className="grid"
-            style={{ gridTemplateColumns: '172px 1fr 188px', gap: '48px', alignItems: 'start' }}
-          >
-
-            {/* ╔══════════════╗
-                ║  LEFT MARGIN ║  compétences + savoir-faire + attitudes
-                ╚══════════════╝ */}
-            <aside className="flex flex-col gap-6 sticky top-0">
-
-              {/* Compétences */}
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground mb-2.5">
-                  Compétences
-                </div>
-                <div className="flex flex-col gap-2">
-                  {unit.competences.map((c, i) => (
-                    <div
-                      key={i}
-                      className="text-[12px] leading-[1.45] text-foreground bg-muted border border-border rounded-lg px-3 py-2"
-                    >
-                      {c}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Savoir-faire */}
-              {ext && (
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground mb-2.5">
-                    Savoir-faire
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    {ext.savoirFaire.map((s) => (
-                      <div key={s} className="text-[12px] text-muted-foreground flex items-center gap-1.5">
-                        <span className="w-1 h-1 rounded-full bg-muted-foreground flex-shrink-0" />
-                        {s}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Attitudes */}
-              {ext && (
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground mb-2.5">
-                    Attitudes
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    {ext.attitudes.map((a) => (
-                      <div key={a} className="text-[12px] text-muted-foreground flex items-center gap-1.5">
-                        <span className="w-1 h-1 rounded-full bg-muted-foreground flex-shrink-0" />
-                        {a}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Notions-clés */}
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground mb-2.5">
-                  Notions-clés
-                </div>
-                <div className="flex flex-col gap-1 text-[12px] text-muted-foreground leading-relaxed">
-                  {unit.concepts.map((c) => (
-                    <span key={c} className="border-b border-dashed border-border pb-1">
-                      {c}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </aside>
+          {/* ── Carnet — 2 columns ── */}
+          <div className="grid grid-cols-1 min-[820px]:grid-cols-[1fr_220px] gap-8 min-[820px]:gap-12 items-start">
 
             {/* ╔══════════════════╗
                 ║  CENTER — carnet ║
                 ╚══════════════════╝ */}
             <article className="min-w-0">
 
-              {/* État */}
-              {isCurrent && (
-                <div className="mb-3">
-                  <span
-                    className="text-[10.5px] font-medium uppercase tracking-[0.08em]"
-                    style={{ color: 'var(--primary)' }}
-                  >
-                    {ext?.periode ?? 'En cours'}
-                  </span>
-                </div>
-              )}
-
               {/* Big title */}
               <h1
-                className="font-serif font-bold leading-[1.05] m-0"
-                style={{ fontSize: '52px', letterSpacing: '-0.02em' }}
+                className="font-serif font-bold leading-[1.05] m-0 text-[32px] min-[820px]:text-[52px]"
+                style={{ letterSpacing: '-0.02em' }}
               >
                 {unit.title}
               </h1>
@@ -287,10 +208,70 @@ export default async function UnitPage({ params }: { params: Promise<{ n: string
               </div>
             </article>
 
-            {/* ╔═══════════════╗
-                ║  RIGHT MARGIN ║  ressources
-                ╚═══════════════╝ */}
-            <aside className="flex flex-col gap-6 sticky top-0">
+            {/* ╔══════════════╗
+                ║  RIGHT COLUMN ║  compétences · savoir-faire · attitudes · notions · ressources
+                ╚══════════════╝ */}
+            <aside className="flex flex-col gap-6 min-[820px]:sticky min-[820px]:top-0">
+
+              {/* Compétences */}
+              <div>
+                <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground mb-2.5">
+                  Compétences
+                </div>
+                <div className="flex flex-col gap-2">
+                  {unit.competences.map((c, i) => (
+                    <div key={i} className="text-[12px] leading-[1.45] text-foreground bg-muted border border-border rounded-lg px-3 py-2">
+                      {c}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Savoir-faire */}
+              {ext && (
+                <div>
+                  <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground mb-2.5">
+                    Savoir-faire
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    {ext.savoirFaire.map((s) => (
+                      <div key={s} className="text-[12px] text-muted-foreground flex items-center gap-1.5">
+                        <span className="w-1 h-1 rounded-full bg-muted-foreground flex-shrink-0" />
+                        {s}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Attitudes */}
+              {ext && (
+                <div>
+                  <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground mb-2.5">
+                    Attitudes
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    {ext.attitudes.map((a) => (
+                      <div key={a} className="text-[12px] text-muted-foreground flex items-center gap-1.5">
+                        <span className="w-1 h-1 rounded-full bg-muted-foreground flex-shrink-0" />
+                        {a}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Notions-clés */}
+              <div>
+                <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground mb-2.5">
+                  Notions-clés
+                </div>
+                <div className="flex flex-col gap-1 text-[12px] text-muted-foreground leading-relaxed">
+                  {unit.concepts.map((c) => (
+                    <span key={c} className="border-b border-dashed border-border pb-1">{c}</span>
+                  ))}
+                </div>
+              </div>
 
               {/* Ressources */}
               {ext && (
@@ -333,48 +314,6 @@ export default async function UnitPage({ params }: { params: Promise<{ n: string
                 </div>
               )}
 
-              {/* Référentiel */}
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground mb-2.5">
-                  Dans le référentiel
-                </div>
-                <div className="text-[12px] text-muted-foreground leading-relaxed flex flex-col gap-1">
-                  <span>{yearData.label}</span>
-                  <span className="text-foreground text-[11px]">{yearData.section}</span>
-                </div>
-              </div>
-
-              {/* Unités de l'année */}
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground mb-2.5">
-                  Unités de l'année
-                </div>
-                <div className="flex flex-col gap-px">
-                  {yearData.units.map((u) => {
-                    const isThis = u.uaa === n
-                    return (
-                      <a
-                        key={u.uaa}
-                        href={`/programme/${u.uaa}`}
-                        className={[
-                          'flex items-center gap-2 px-2 py-1.5 rounded text-[12px] no-underline transition-colors duration-150',
-                          isThis
-                            ? 'text-foreground font-semibold bg-muted'
-                            : 'text-muted-foreground hover:text-foreground hover:bg-muted',
-                        ].join(' ')}
-                      >
-                        <span
-                          className="font-mono text-[10px] flex-shrink-0 w-5"
-                          style={{ color: isThis ? 'var(--primary)' : 'inherit' }}
-                        >
-                          {u.n}
-                        </span>
-                        <span className="truncate">{u.title}</span>
-                      </a>
-                    )
-                  })}
-                </div>
-              </div>
 
             </aside>
           </div>

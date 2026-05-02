@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { ThemeToggle } from './theme-toggle'
@@ -87,6 +87,22 @@ export function DownloadIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
       <path d="M12 3v13M7 11l5 5 5-5" /><path d="M5 20h14" />
+    </svg>
+  )
+}
+
+function MenuIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  )
+}
+
+function XIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M18 6L6 18M6 6l12 12" />
     </svg>
   )
 }
@@ -178,6 +194,18 @@ export const navSections = [
 
 // ─── Sidebar ─────────────────────────────────────────────────────────────────
 
+export function MobileMenuButton() {
+  return (
+    <button
+      className="max-[820px]:flex hidden w-9 h-9 items-center justify-center rounded-lg hover:bg-muted transition-colors duration-150 flex-shrink-0"
+      onClick={() => window.dispatchEvent(new CustomEvent('toggle-mobile-nav'))}
+      aria-label="Ouvrir le menu"
+    >
+      <MenuIcon className="w-4 h-4 text-foreground" />
+    </button>
+  )
+}
+
 export function Sidebar({
   activeId = 'accueil',
   activeUnitN,
@@ -191,6 +219,13 @@ export function Sidebar({
 }) {
   const router = useRouter()
   const onProgrammePage = activeId === 'programme'
+  const [mobileOpen, setMobileOpen] = useState(false)
+
+  useEffect(() => {
+    const handler = () => setMobileOpen(v => !v)
+    window.addEventListener('toggle-mobile-nav', handler)
+    return () => window.removeEventListener('toggle-mobile-nav', handler)
+  }, [])
 
   // Résoudre le degré actif (priorité : prop explicite > dérivé de l'année > défaut)
   const resolvedDegre = activeDegreId ?? getDegreForYear(activeYearId)
@@ -239,10 +274,33 @@ export function Sidebar({
     ].join(' ')
 
   return (
+    <>
+      {/* ── Backdrop ── */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/40 min-[820px]:hidden"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+
     <aside
-      className="h-full flex flex-col gap-[18px] max-[820px]:hidden bg-muted overflow-hidden"
+      className={[
+        'h-full flex flex-col gap-[18px] bg-muted overflow-hidden',
+        'min-[820px]:relative min-[820px]:translate-x-0',
+        'max-[820px]:fixed max-[820px]:top-0 max-[820px]:left-0 max-[820px]:bottom-0 max-[820px]:z-50 max-[820px]:h-screen',
+        'transition-transform duration-200',
+        mobileOpen ? 'translate-x-0' : 'max-[820px]:-translate-x-full',
+      ].join(' ')}
       style={{ padding: '22px 14px 16px' }}
     >
+      {/* Close button — mobile only */}
+      <button
+        className="max-[820px]:flex hidden absolute top-3 right-3 w-8 h-8 items-center justify-center rounded-lg hover:bg-accent transition-colors duration-150"
+        onClick={() => setMobileOpen(false)}
+        aria-label="Fermer le menu"
+      >
+        <XIcon className="w-4 h-4 text-foreground" />
+      </button>
       {/* Brand */}
       <div className="px-2.5 pt-1.5 pb-2.5 border-b border-border">
         <div className="font-extrabold text-[17px] leading-none text-foreground">
@@ -397,5 +455,6 @@ export function Sidebar({
         </div>
       </div>
     </aside>
+    </>
   )
 }
