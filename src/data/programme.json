@@ -1,0 +1,252 @@
+{
+  "activeYear": "4e",
+  "activeUnit": "03",
+  "activeDegre": "2e-degre",
+  "degres": [
+    {
+      "id": "2e-degre",
+      "label": "2e degré",
+      "section": "3e et 4e secondaire",
+      "pageTitle": "Discours, éthique et technique",
+      "yearIds": ["3e", "4e"]
+    },
+    {
+      "id": "3e-degre",
+      "label": "3e degré",
+      "section": "5e et 6e secondaire",
+      "pageTitle": "Vérité, liberté et justice",
+      "yearIds": ["5e", "6e"]
+    }
+  ],
+  "years": [
+    {
+      "id": "3e",
+      "label": "3e secondaire",
+      "section": "2e degré · Heure commune",
+      "pageTitle": "Discours, technique et vivre-ensemble",
+      "units": [
+        {
+          "n": "01", "uaa": "2.1.1",
+          "title": "Discours et pièges du discours",
+          "competences": [
+            "Évaluer la validité d'un raisonnement et la cohérence d'un discours",
+            "Repérer les tentatives de manipulation dans les discours"
+          ],
+          "concepts": ["Règles de logique de base", "Sophismes et paralogismes", "Discours sectaires, complotistes, manipulateurs", "Jugement descriptif, évaluatif et normatif", "Discours énonciatif et performatif"]
+        },
+        {
+          "n": "02", "uaa": "2.1.2",
+          "title": "Éthique et technique",
+          "competences": [
+            "Expliciter l'impact des NTIC sur nos libertés et notre responsabilité",
+            "Justifier un comportement responsable par rapport aux NTIC"
+          ],
+          "concepts": ["Réel/virtuel, image, identité numérique", "Machine, technique", "Aliénation, libération", "Responsabilité et liberté", "NTIC", "Droit à l'information, liberté d'expression, droit d'auteur"]
+        },
+        {
+          "n": "03", "uaa": "2.1.3",
+          "title": "Stéréotypes, préjugés et discriminations",
+          "competences": [
+            "Questionner les stéréotypes et préjugés qui orientent nos modes de vie et nos choix de vie",
+            "Justifier une prise de position éthique relative à une question de discrimination"
+          ],
+          "concepts": ["Stéréotype, préjugé, discrimination", "Non-discrimination, discrimination positive", "Égalité des droits, des chances, en dignité", "Identité de genre, orientation sexuelle (LGBTQI)"]
+        },
+        {
+          "n": "04", "uaa": "2.1.4",
+          "title": "Participer au processus démocratique",
+          "competences": [
+            "Participer à la vie de la classe dans le respect de l'égalité de droit"
+          ],
+          "concepts": ["Égalité de droit", "Participation politique", "Devoir de participation, droit à la non-participation", "Délibération", "Liberté"]
+        },
+        {
+          "n": "05", "uaa": "2.1.5",
+          "title": "Légitimité et légalité de la norme",
+          "competences": [
+            "Expliquer les raisons d'un choix face à un dilemme opposant légalité et légitimité"
+          ],
+          "concepts": ["Légalité et légitimité", "Hiérarchie des normes", "Norme et normalité", "Autorité et pouvoir", "Désobéissance civile", "Conflit de loyauté"]
+        },
+        {
+          "n": "06", "uaa": "2.1.6",
+          "title": "Relation sociale et politique à l'environnement",
+          "competences": [
+            "Identifier et expliciter les relations de l'humain avec son environnement naturel et culturel",
+            "Justifier une prise de position dans la relation sociale et politique à l'environnement"
+          ],
+          "concepts": ["Environnement, nature, culture", "Transformation de la nature par l'être humain", "Écologie politique", "Principe de précaution", "Responsabilité", "Interdépendance"]
+        }
+      ]
+    },
+    {
+      "id": "4e",
+      "label": "4e secondaire",
+      "section": "2e degré · 2e heure",
+      "pageTitle": "Construire sa pensée : discours, éthique et engagement",
+      "units": [
+        {
+          "n": "01", "uaa": "2.2.1", "done": true,
+          "title": "Diversité des discours sur le monde",
+          "competences": [
+            "Distinguer différents discours sur le monde et les types de vérité qui peuvent leur être associés",
+            "Questionner les possibilités d'articuler différents discours sur le monde",
+            "Distinguer savoir et croire"
+          ],
+          "concepts": ["Objectivité/subjectivité", "Croire/savoir", "Discours scientifique, religieux, judiciaire, esthétique, symbolique", "Types de vérité"]
+        },
+        {
+          "n": "02", "uaa": "2.2.2", "done": true,
+          "title": "Médias et information",
+          "competences": [
+            "Questionner ce qui semble évident dans les médias et sur les réseaux sociaux",
+            "Questionner la manière dont les médias transmettent l'information et construisent la réalité"
+          ],
+          "concepts": ["Genres médiatiques", "Déterminants de l'information", "Fiabilité des sources", "Opinion publique", "Réseaux sociaux"]
+        },
+        {
+          "n": "03", "uaa": "2.2.3",
+          "title": "Violence et humanisation",
+          "current": true,
+          "competences": [
+            "Problématiser la relation entre violence et processus d'humanisation",
+            "Distinguer des situations où l'humain est envisagé comme sujet (fin en soi) et comme objet (moyen)"
+          ],
+          "concepts": ["Violence, humanisation, déshumanisation, humanisme", "Sujet/objet", "Déclaration Universelle des Droits de l'Homme (DUDH)", "Socialisation, éducation, justice, santé"]
+        },
+        {
+          "n": "04", "uaa": "2.2.4",
+          "title": "Rapport éthique à soi et à autrui",
+          "competences": [
+            "Problématiser la notion d'autonomie affective dans le rapport à soi et à autrui",
+            "Questionner le rôle et la fonction du dialogue dans la construction du rapport à soi et à autrui"
+          ],
+          "concepts": ["Sujet, autonomie affective, intégrité physique et morale", "Corps, émotions", "Rapport à soi : souci de soi, estime de soi, authenticité", "Rapport à autrui : rapports de force, solidarité, coopération, fraternité", "Dialectique du maître et de l'esclave"]
+        },
+        {
+          "n": "05", "uaa": "2.2.5–2.2.6",
+          "title": "Individu, société et engagement citoyen",
+          "competences": [
+            "Problématiser l'engagement citoyen"
+          ],
+          "concepts": ["Engagement individuel et engagement citoyen", "Citoyenneté mondiale, migrant, nomade, apatride", "Justice, société, mondialisation", "Multiculturalisme", "Espace public, espace privé, espace commun", "Coopération au développement, développement durable"]
+        }
+      ]
+    },
+    {
+      "id": "5e",
+      "label": "5e secondaire",
+      "section": "3e degré · Heure commune",
+      "pageTitle": "Vérité, science et liberté : les fondements du politique",
+      "units": [
+        {
+          "n": "01", "uaa": "3.1.1",
+          "title": "Vérité et pouvoir",
+          "competences": [
+            "Problématiser le concept de vérité",
+            "Questionner les rapports entre la vérité et le pouvoir"
+          ],
+          "concepts": ["Vérité-adéquation, vérité-cohérence, vérité-utilité (pragmatisme), vérité-authenticité", "Vérités révélées", "Dogmatisme/scepticisme", "Connaissance/opinion", "Caractère absolu vs relatif de la vérité"]
+        },
+        {
+          "n": "02", "uaa": "3.1.2",
+          "title": "Science et expertise",
+          "competences": [
+            "Problématiser le concept de science",
+            "Distinguer ce qui relève du débat démocratique de ce qui relève de l'expertise scientifique",
+            "Identifier les tentatives d'instrumentalisation de la science"
+          ],
+          "concepts": ["Épistémologie", "Critères de scientificité", "Science/opinion", "Technocratie", "Scientisme", "Positivisme"]
+        },
+        {
+          "n": "03", "uaa": "3.1.3",
+          "title": "Bioéthique",
+          "competences": [
+            "Analyser un problème bioéthique",
+            "Justifier une prise de position sur un problème bioéthique"
+          ],
+          "concepts": ["Bioéthique", "Consentement éclairé", "Liberté thérapeutique", "Liberté de conscience", "Laïcité de l'hôpital", "Anthropocentrisme, biocentrisme, écocentrisme", "Éthique déontologique, utilitariste, principliste"]
+        },
+        {
+          "n": "04", "uaa": "3.1.4",
+          "title": "Liberté et responsabilité",
+          "competences": [
+            "Problématiser les concepts de responsabilité et de liberté comme conditions de possibilité de l'engagement individuel et collectif"
+          ],
+          "concepts": ["Liberté et déterminisme (notamment déterminisme socioculturel)", "Responsabilité morale et juridique", "Responsabilité individuelle, locale et globale", "Principe responsabilité", "Engagement (résistance, indignation, solidarité)"]
+        },
+        {
+          "n": "05", "uaa": "3.1.5",
+          "title": "Participer au processus démocratique",
+          "competences": [
+            "Participer à la vie de la classe/de l'école dans le respect de l'égalité de droit",
+            "Problématiser le processus de discussion démocratique"
+          ],
+          "concepts": ["Démocratie directe, représentative, participative", "Consensus, compromis, dissensus", "Éthique de la discussion", "Leadership", "Suffrage"]
+        },
+        {
+          "n": "06", "uaa": "3.1.6",
+          "title": "L'État : pourquoi, jusqu'où ?",
+          "competences": [
+            "Problématiser le concept d'État",
+            "Opter hypothétiquement pour un système politique et justifier cette prise de position"
+          ],
+          "concepts": ["Liberté négative et liberté positive", "Idéologie", "État de nature, état de société", "Volonté générale", "Anarchisme, communisme, libertarisme", "État gendarme, État-providence, État social actif", "Libéralisme, socialisme"]
+        }
+      ]
+    },
+    {
+      "id": "6e",
+      "label": "6e secondaire",
+      "section": "3e degré · 2e heure",
+      "pageTitle": "Sens, culture et justice : penser la cité",
+      "units": [
+        {
+          "n": "01", "uaa": "3.2.1",
+          "title": "Sens et interprétation",
+          "competences": [
+            "Problématiser le concept d'interprétation",
+            "Questionner la fonction des mythes, des rites et des symboles comme pratiques structurant une collectivité",
+            "Explorer et questionner le sens et les interprétations des mythes, des rites et des symboles"
+          ],
+          "concepts": ["Fait/interprétation", "Mythe, rite, symbole (dans différentes traditions religieuses)", "Factuel/symbolique", "Sens littéral/sens symbolique", "Univoque/plurivoque"]
+        },
+        {
+          "n": "02", "uaa": "3.2.2–3.2.3",
+          "title": "Culture(s) et liberté(s)",
+          "competences": [
+            "Problématiser la construction de l'identité singulière entre déterminisme socioculturel et liberté individuelle",
+            "Problématiser les éventuels dilemmes entre identité culturelle et participation à la vie de la cité",
+            "Problématiser l'idéal d'universalité"
+          ],
+          "concepts": ["Universalité, singularité, principes, normes, valeurs", "Déterminisme socioculturel", "Culture, liberté, identité", "Acculturation, multiculturalisme, interculturalité"]
+        },
+        {
+          "n": "03", "uaa": "3.2.4",
+          "title": "La justice",
+          "competences": [
+            "Problématiser le concept de justice",
+            "Identifier différentes conceptions de la justice et justifier les raisons qui peuvent amener à privilégier l'une ou l'autre"
+          ],
+          "concepts": ["Justice, légitimité, équité, égalité", "Justice distributive, justice commutative", "Justice sociale", "Droit naturel/droit positif", "Justice internationale", "Théories de la justice (Aristote, Utilitarisme, Rawls)", "Discrimination positive"]
+        },
+        {
+          "n": "04", "uaa": "3.2.5",
+          "title": "L'État : pouvoir(s) et contre-pouvoirs",
+          "competences": [
+            "Problématiser le concept de pouvoir politique et les moyens d'action du citoyen en démocratie"
+          ],
+          "concepts": ["État, société civile, citoyen", "Séparation des pouvoirs (législatif, exécutif, judiciaire)", "Régimes politiques : démocratie, autoritarisme, totalitarisme", "Monopole de la violence légitime", "Opinion publique", "Acteurs institutionnalisés et non institutionnalisés"]
+        },
+        {
+          "n": "05", "uaa": "3.2.6",
+          "title": "Conviction, religion, politique",
+          "competences": [
+            "Problématiser la manière dont les convictions (religieuses ou non) s'articulent au cadre démocratique"
+          ],
+          "concepts": ["Fait religieux, spiritualité, convictions", "Religions théistes et non théistes", "Sacré/profane", "Laïcité politique", "Sécularisation", "Agnosticisme, athéisme", "Espace public, espace commun, espace privé"]
+        }
+      ]
+    }
+  ]
+}
